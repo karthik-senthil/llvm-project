@@ -7,13 +7,14 @@
 define i32 @test_mul_wide_unsigned_i16_i32(i16 %x, i16 %y) {
 ; CHECK-LABEL: test_mul_wide_unsigned_i16_i32(
 ; CHECK:       {
-; CHECK-NEXT:    .reg .b32 %r<4>;
+; CHECK-NEXT:    .reg .b16 %rs<3>;
+; CHECK-NEXT:    .reg .b32 %r<2>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.b16 %r1, [test_mul_wide_unsigned_i16_i32_param_0];
-; CHECK-NEXT:    ld.param.b16 %r2, [test_mul_wide_unsigned_i16_i32_param_1];
-; CHECK-NEXT:    mul.lo.s32 %r3, %r1, %r2;
-; CHECK-NEXT:    st.param.b32 [func_retval0], %r3;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b16 %rs1, [test_mul_wide_unsigned_i16_i32_param_0];
+; CHECK-NEXT:    ld.param.b16 %rs2, [test_mul_wide_unsigned_i16_i32_param_1];
+; CHECK-NEXT:    mul.wide.u16 %r1, %rs1, %rs2;
+; CHECK-NEXT:    st.param.b32 [func_retval0], %r1;
 ; CHECK-NEXT:    ret;
   %a = zext i16 %x to i32
   %b = zext i16 %y to i32
@@ -27,13 +28,14 @@ bb.1:
 define i32 @test_mul_wide_signed_i16_i32(i16 %x, i16 %y) {
 ; CHECK-LABEL: test_mul_wide_signed_i16_i32(
 ; CHECK:       {
-; CHECK-NEXT:    .reg .b32 %r<4>;
+; CHECK-NEXT:    .reg .b16 %rs<3>;
+; CHECK-NEXT:    .reg .b32 %r<2>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.s16 %r1, [test_mul_wide_signed_i16_i32_param_0];
-; CHECK-NEXT:    ld.param.s16 %r2, [test_mul_wide_signed_i16_i32_param_1];
-; CHECK-NEXT:    mul.lo.s32 %r3, %r1, %r2;
-; CHECK-NEXT:    st.param.b32 [func_retval0], %r3;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b16 %rs1, [test_mul_wide_signed_i16_i32_param_0];
+; CHECK-NEXT:    ld.param.b16 %rs2, [test_mul_wide_signed_i16_i32_param_1];
+; CHECK-NEXT:    mul.wide.s16 %r1, %rs1, %rs2;
+; CHECK-NEXT:    st.param.b32 [func_retval0], %r1;
 ; CHECK-NEXT:    ret;
   %a = sext i16 %x to i32
   %b = sext i16 %y to i32
@@ -47,12 +49,13 @@ bb.1:
 define i32 @test_mul_wide_unsigned_i16_i32_constant(i16 %x) {
 ; CHECK-LABEL: test_mul_wide_unsigned_i16_i32_constant(
 ; CHECK:       {
-; CHECK-NEXT:    .reg .b32 %r<3>;
+; CHECK-NEXT:    .reg .b16 %rs<2>;
+; CHECK-NEXT:    .reg .b32 %r<2>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.b16 %r1, [test_mul_wide_unsigned_i16_i32_constant_param_0];
-; CHECK-NEXT:    mul.lo.s32 %r2, %r1, 5;
-; CHECK-NEXT:    st.param.b32 [func_retval0], %r2;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b16 %rs1, [test_mul_wide_unsigned_i16_i32_constant_param_0];
+; CHECK-NEXT:    mul.wide.u16 %r1, %rs1, 5;
+; CHECK-NEXT:    st.param.b32 [func_retval0], %r1;
 ; CHECK-NEXT:    ret;
   %a = zext i16 %x to i32
   br label %bb.1
@@ -65,12 +68,13 @@ bb.1:
 define i32 @test_mul_wide_signed_i16_i32_constant(i16 %x) {
 ; CHECK-LABEL: test_mul_wide_signed_i16_i32_constant(
 ; CHECK:       {
-; CHECK-NEXT:    .reg .b32 %r<3>;
+; CHECK-NEXT:    .reg .b16 %rs<2>;
+; CHECK-NEXT:    .reg .b32 %r<2>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.s16 %r1, [test_mul_wide_signed_i16_i32_constant_param_0];
-; CHECK-NEXT:    mul.lo.s32 %r2, %r1, 5;
-; CHECK-NEXT:    st.param.b32 [func_retval0], %r2;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b16 %rs1, [test_mul_wide_signed_i16_i32_constant_param_0];
+; CHECK-NEXT:    mul.wide.s16 %r1, %rs1, 5;
+; CHECK-NEXT:    st.param.b32 [func_retval0], %r1;
 ; CHECK-NEXT:    ret;
   %a = sext i16 %x to i32
   br label %bb.1
@@ -84,15 +88,13 @@ define i64 @test_mul_wide_unsigned_i32_i64(i32 %x, i32 %y) {
 ; CHECK-LABEL: test_mul_wide_unsigned_i32_i64(
 ; CHECK:       {
 ; CHECK-NEXT:    .reg .b32 %r<3>;
-; CHECK-NEXT:    .reg .b64 %rd<4>;
+; CHECK-NEXT:    .reg .b64 %rd<2>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.b32 %rd1, [test_mul_wide_unsigned_i32_i64_param_0];
-; CHECK-NEXT:    ld.param.b32 %rd2, [test_mul_wide_unsigned_i32_i64_param_1];
-; CHECK-NEXT:    cvt.u32.u64 %r1, %rd2;
-; CHECK-NEXT:    cvt.u32.u64 %r2, %rd1;
-; CHECK-NEXT:    mul.wide.u32 %rd3, %r2, %r1;
-; CHECK-NEXT:    st.param.b64 [func_retval0], %rd3;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b32 %r1, [test_mul_wide_unsigned_i32_i64_param_0];
+; CHECK-NEXT:    ld.param.b32 %r2, [test_mul_wide_unsigned_i32_i64_param_1];
+; CHECK-NEXT:    mul.wide.u32 %rd1, %r1, %r2;
+; CHECK-NEXT:    st.param.b64 [func_retval0], %rd1;
 ; CHECK-NEXT:    ret;
   %a = zext i32 %x to i64
   %b = zext i32 %y to i64
@@ -107,15 +109,13 @@ define i64 @test_mul_wide_signed_i32_i64(i32 %x, i32 %y) {
 ; CHECK-LABEL: test_mul_wide_signed_i32_i64(
 ; CHECK:       {
 ; CHECK-NEXT:    .reg .b32 %r<3>;
-; CHECK-NEXT:    .reg .b64 %rd<4>;
+; CHECK-NEXT:    .reg .b64 %rd<2>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.s32 %rd1, [test_mul_wide_signed_i32_i64_param_0];
-; CHECK-NEXT:    ld.param.s32 %rd2, [test_mul_wide_signed_i32_i64_param_1];
-; CHECK-NEXT:    cvt.u32.u64 %r1, %rd2;
-; CHECK-NEXT:    cvt.u32.u64 %r2, %rd1;
-; CHECK-NEXT:    mul.wide.s32 %rd3, %r2, %r1;
-; CHECK-NEXT:    st.param.b64 [func_retval0], %rd3;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b32 %r1, [test_mul_wide_signed_i32_i64_param_0];
+; CHECK-NEXT:    ld.param.b32 %r2, [test_mul_wide_signed_i32_i64_param_1];
+; CHECK-NEXT:    mul.wide.s32 %rd1, %r1, %r2;
+; CHECK-NEXT:    st.param.b64 [func_retval0], %rd1;
 ; CHECK-NEXT:    ret;
   %a = sext i32 %x to i64
   %b = sext i32 %y to i64
@@ -130,13 +130,12 @@ define i64 @test_mul_wide_unsigned_i32_i64_constant(i32 %x, i32 %y) {
 ; CHECK-LABEL: test_mul_wide_unsigned_i32_i64_constant(
 ; CHECK:       {
 ; CHECK-NEXT:    .reg .b32 %r<2>;
-; CHECK-NEXT:    .reg .b64 %rd<3>;
+; CHECK-NEXT:    .reg .b64 %rd<2>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.b32 %rd1, [test_mul_wide_unsigned_i32_i64_constant_param_0];
-; CHECK-NEXT:    cvt.u32.u64 %r1, %rd1;
-; CHECK-NEXT:    mul.wide.u32 %rd2, %r1, 5;
-; CHECK-NEXT:    st.param.b64 [func_retval0], %rd2;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b32 %r1, [test_mul_wide_unsigned_i32_i64_constant_param_0];
+; CHECK-NEXT:    mul.wide.u32 %rd1, %r1, 5;
+; CHECK-NEXT:    st.param.b64 [func_retval0], %rd1;
 ; CHECK-NEXT:    ret;
   %a = zext i32 %x to i64
   br label %bb.1
@@ -150,13 +149,12 @@ define i64 @test_mul_wide_signed_i32_i64_constant(i32 %x, i32 %y) {
 ; CHECK-LABEL: test_mul_wide_signed_i32_i64_constant(
 ; CHECK:       {
 ; CHECK-NEXT:    .reg .b32 %r<2>;
-; CHECK-NEXT:    .reg .b64 %rd<3>;
+; CHECK-NEXT:    .reg .b64 %rd<2>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.s32 %rd1, [test_mul_wide_signed_i32_i64_constant_param_0];
-; CHECK-NEXT:    cvt.u32.u64 %r1, %rd1;
-; CHECK-NEXT:    mul.wide.s32 %rd2, %r1, 5;
-; CHECK-NEXT:    st.param.b64 [func_retval0], %rd2;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b32 %r1, [test_mul_wide_signed_i32_i64_constant_param_0];
+; CHECK-NEXT:    mul.wide.s32 %rd1, %r1, 5;
+; CHECK-NEXT:    st.param.b64 [func_retval0], %rd1;
 ; CHECK-NEXT:    ret;
   %a = sext i32 %x to i64
   br label %bb.1
@@ -172,12 +170,13 @@ bb.1:
 define i32 @test_mul_wide_shl_i16_i32(i16 %x) {
 ; CHECK-LABEL: test_mul_wide_shl_i16_i32(
 ; CHECK:       {
-; CHECK-NEXT:    .reg .b32 %r<3>;
+; CHECK-NEXT:    .reg .b16 %rs<2>;
+; CHECK-NEXT:    .reg .b32 %r<2>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.b16 %r1, [test_mul_wide_shl_i16_i32_param_0];
-; CHECK-NEXT:    shl.b32 %r2, %r1, 2;
-; CHECK-NEXT:    st.param.b32 [func_retval0], %r2;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b16 %rs1, [test_mul_wide_shl_i16_i32_param_0];
+; CHECK-NEXT:    mul.wide.u16 %r1, %rs1, 4;
+; CHECK-NEXT:    st.param.b32 [func_retval0], %r1;
 ; CHECK-NEXT:    ret;
   %a = zext i16 %x to i32
   br label %bb.1
@@ -190,12 +189,13 @@ bb.1:
 define i64 @test_mul_wide_shl_i32_i64(i32 %x) {
 ; CHECK-LABEL: test_mul_wide_shl_i32_i64(
 ; CHECK:       {
-; CHECK-NEXT:    .reg .b64 %rd<3>;
+; CHECK-NEXT:    .reg .b32 %r<2>;
+; CHECK-NEXT:    .reg .b64 %rd<2>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.b32 %rd1, [test_mul_wide_shl_i32_i64_param_0];
-; CHECK-NEXT:    shl.b64 %rd2, %rd1, 2;
-; CHECK-NEXT:    st.param.b64 [func_retval0], %rd2;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b32 %r1, [test_mul_wide_shl_i32_i64_param_0];
+; CHECK-NEXT:    mul.wide.u32 %rd1, %r1, 4;
+; CHECK-NEXT:    st.param.b64 [func_retval0], %rd1;
 ; CHECK-NEXT:    ret;
   %a = zext i32 %x to i64
   br label %bb.1
@@ -210,16 +210,16 @@ bb.1:
 define i32 @test_mul_wide_gep_i16_i32(i16 %x, ptr %ptr) {
 ; CHECK-LABEL: test_mul_wide_gep_i16_i32(
 ; CHECK:       {
-; CHECK-NEXT:    .reg .b32 %r<2>;
-; CHECK-NEXT:    .reg .b64 %rd<5>;
+; CHECK-NEXT:    .reg .b32 %r<3>;
+; CHECK-NEXT:    .reg .b64 %rd<4>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.b64 %rd2, [test_mul_wide_gep_i16_i32_param_1];
-; CHECK-NEXT:    ld.param.b16 %rd1, [test_mul_wide_gep_i16_i32_param_0];
-; CHECK-NEXT:    shl.b64 %rd3, %rd1, 2;
-; CHECK-NEXT:    add.s64 %rd4, %rd2, %rd3;
-; CHECK-NEXT:    ld.b32 %r1, [%rd4];
-; CHECK-NEXT:    st.param.b32 [func_retval0], %r1;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b16 %r1, [test_mul_wide_gep_i16_i32_param_0];
+; CHECK-NEXT:    ld.param.b64 %rd1, [test_mul_wide_gep_i16_i32_param_1];
+; CHECK-NEXT:    mul.wide.u32 %rd2, %r1, 4;
+; CHECK-NEXT:    add.s64 %rd3, %rd1, %rd2;
+; CHECK-NEXT:    ld.b32 %r2, [%rd3];
+; CHECK-NEXT:    st.param.b32 [func_retval0], %r2;
 ; CHECK-NEXT:    ret;
   %a = zext i16 %x to i32
   br label %bb.1
@@ -233,15 +233,16 @@ bb.1:
 define i64 @test_mul_wide_gep_i32_i64(i32 %x, ptr %ptr) {
 ; CHECK-LABEL: test_mul_wide_gep_i32_i64(
 ; CHECK:       {
-; CHECK-NEXT:    .reg .b64 %rd<6>;
+; CHECK-NEXT:    .reg .b32 %r<2>;
+; CHECK-NEXT:    .reg .b64 %rd<5>;
 ; CHECK-EMPTY:
-; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.b64 %rd2, [test_mul_wide_gep_i32_i64_param_1];
-; CHECK-NEXT:    ld.param.b32 %rd1, [test_mul_wide_gep_i32_i64_param_0];
-; CHECK-NEXT:    shl.b64 %rd3, %rd1, 3;
-; CHECK-NEXT:    add.s64 %rd4, %rd2, %rd3;
-; CHECK-NEXT:    ld.b64 %rd5, [%rd4];
-; CHECK-NEXT:    st.param.b64 [func_retval0], %rd5;
+; CHECK-NEXT:  // %bb.0: // %bb.1
+; CHECK-NEXT:    ld.param.b32 %r1, [test_mul_wide_gep_i32_i64_param_0];
+; CHECK-NEXT:    ld.param.b64 %rd1, [test_mul_wide_gep_i32_i64_param_1];
+; CHECK-NEXT:    mul.wide.u32 %rd2, %r1, 8;
+; CHECK-NEXT:    add.s64 %rd3, %rd1, %rd2;
+; CHECK-NEXT:    ld.b64 %rd4, [%rd3];
+; CHECK-NEXT:    st.param.b64 [func_retval0], %rd4;
 ; CHECK-NEXT:    ret;
   %a = zext i32 %x to i64
   br label %bb.1
@@ -259,23 +260,22 @@ define i64 @test_mul_wide_multiple_users(i32 %x, i1 %cond) {
 ; CHECK-NEXT:    .reg .pred %p<3>;
 ; CHECK-NEXT:    .reg .b16 %rs<3>;
 ; CHECK-NEXT:    .reg .b32 %r<2>;
-; CHECK-NEXT:    .reg .b64 %rd<3>;
+; CHECK-NEXT:    .reg .b64 %rd<2>;
 ; CHECK-EMPTY:
 ; CHECK-NEXT:  // %bb.0:
 ; CHECK-NEXT:    ld.param.b8 %rs1, [test_mul_wide_multiple_users_param_1];
 ; CHECK-NEXT:    and.b16 %rs2, %rs1, 1;
 ; CHECK-NEXT:    setp.ne.b16 %p1, %rs2, 0;
-; CHECK-NEXT:    ld.param.s32 %rd1, [test_mul_wide_multiple_users_param_0];
+; CHECK-NEXT:    ld.param.b32 %r1, [test_mul_wide_multiple_users_param_0];
 ; CHECK-NEXT:    not.pred %p2, %p1;
 ; CHECK-NEXT:    @%p2 bra $L__BB12_2;
 ; CHECK-NEXT:  // %bb.1: // %bb.1
-; CHECK-NEXT:    cvt.u32.u64 %r1, %rd1;
-; CHECK-NEXT:    mul.wide.s32 %rd2, %r1, 11;
+; CHECK-NEXT:    mul.wide.s32 %rd1, %r1, 11;
 ; CHECK-NEXT:    bra.uni $L__BB12_3;
 ; CHECK-NEXT:  $L__BB12_2: // %bb.2
-; CHECK-NEXT:    shl.b64 %rd2, %rd1, 5;
+; CHECK-NEXT:    mul.wide.s32 %rd1, %r1, 32;
 ; CHECK-NEXT:  $L__BB12_3: // %bb.3
-; CHECK-NEXT:    st.param.b64 [func_retval0], %rd2;
+; CHECK-NEXT:    st.param.b64 [func_retval0], %rd1;
 ; CHECK-NEXT:    ret;
   %a = sext i32 %x to i64
   br i1 %cond, label %bb.1, label %bb.2
@@ -305,14 +305,14 @@ define i64 @test_mul_wide_multiple_users_non_mul(i32 %x, i1 %cond) {
 ; CHECK-NEXT:    ld.param.b8 %rs1, [test_mul_wide_multiple_users_non_mul_param_1];
 ; CHECK-NEXT:    and.b16 %rs2, %rs1, 1;
 ; CHECK-NEXT:    setp.ne.b16 %p1, %rs2, 0;
-; CHECK-NEXT:    ld.param.s32 %rd1, [test_mul_wide_multiple_users_non_mul_param_0];
+; CHECK-NEXT:    ld.param.b32 %r1, [test_mul_wide_multiple_users_non_mul_param_0];
 ; CHECK-NEXT:    not.pred %p2, %p1;
 ; CHECK-NEXT:    @%p2 bra $L__BB13_2;
 ; CHECK-NEXT:  // %bb.1: // %bb.1
-; CHECK-NEXT:    cvt.u32.u64 %r1, %rd1;
 ; CHECK-NEXT:    mul.wide.s32 %rd2, %r1, 11;
 ; CHECK-NEXT:    bra.uni $L__BB13_3;
 ; CHECK-NEXT:  $L__BB13_2: // %bb.2
+; CHECK-NEXT:    cvt.s64.s32 %rd1, %r1;
 ; CHECK-NEXT:    add.s64 %rd2, %rd1, 23;
 ; CHECK-NEXT:  $L__BB13_3: // %bb.3
 ; CHECK-NEXT:    st.param.b64 [func_retval0], %rd2;
@@ -337,20 +337,21 @@ define i32 @test_mul_wide_multiple_users_non_demotable(i16 %x, i1 %cond) {
 ; CHECK-LABEL: test_mul_wide_multiple_users_non_demotable(
 ; CHECK:       {
 ; CHECK-NEXT:    .reg .pred %p<3>;
-; CHECK-NEXT:    .reg .b16 %rs<3>;
+; CHECK-NEXT:    .reg .b16 %rs<4>;
 ; CHECK-NEXT:    .reg .b32 %r<3>;
 ; CHECK-EMPTY:
 ; CHECK-NEXT:  // %bb.0:
-; CHECK-NEXT:    ld.param.b8 %rs1, [test_mul_wide_multiple_users_non_demotable_param_1];
-; CHECK-NEXT:    and.b16 %rs2, %rs1, 1;
-; CHECK-NEXT:    setp.ne.b16 %p1, %rs2, 0;
-; CHECK-NEXT:    ld.param.s16 %r1, [test_mul_wide_multiple_users_non_demotable_param_0];
+; CHECK-NEXT:    ld.param.b8 %rs2, [test_mul_wide_multiple_users_non_demotable_param_1];
+; CHECK-NEXT:    and.b16 %rs3, %rs2, 1;
+; CHECK-NEXT:    setp.ne.b16 %p1, %rs3, 0;
+; CHECK-NEXT:    ld.param.b16 %rs1, [test_mul_wide_multiple_users_non_demotable_param_0];
 ; CHECK-NEXT:    not.pred %p2, %p1;
 ; CHECK-NEXT:    @%p2 bra $L__BB14_2;
 ; CHECK-NEXT:  // %bb.1: // %bb.1
-; CHECK-NEXT:    mul.lo.s32 %r2, %r1, 11;
+; CHECK-NEXT:    mul.wide.s16 %r2, %rs1, 11;
 ; CHECK-NEXT:    bra.uni $L__BB14_3;
 ; CHECK-NEXT:  $L__BB14_2: // %bb.2
+; CHECK-NEXT:    cvt.s32.s16 %r1, %rs1;
 ; CHECK-NEXT:    mul.lo.s32 %r2, %r1, 32770;
 ; CHECK-NEXT:  $L__BB14_3: // %bb.3
 ; CHECK-NEXT:    st.param.b32 [func_retval0], %r2;
